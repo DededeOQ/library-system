@@ -1,3 +1,6 @@
+using LibrarySystem.API.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace LibrarySystem.API
 {
     public class Program
@@ -7,6 +10,9 @@ namespace LibrarySystem.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            // DbContext configuration PostgreSQL
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseNpgsql(builder.Configuration.GetConnectionString("PostgresConnection")));
 
             builder.Services.AddControllers();
 
